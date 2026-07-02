@@ -42,16 +42,3 @@ table:
 overwriting. This means every time you run the pipeline you build up a
 history of price snapshots you can query and compare over time.
 
----
-
-## Project structure
-crypto_etl/
-├── extract.py          # hits the CoinPaprika API, returns raw JSON
-├── transform.py        # cleans, flattens, renames, adds derived columns
-├── load.py             # connects to Postgres and loads the data
-├── main.py             # wires extract -> transform -> load together
-├── Dockerfile          # recipe for building the Python app container
-├── docker-compose.yml  # runs Postgres + ETL app together with one command
-├── requirements.txt    # Python dependencies
-├── .env                # credentials — create this yourself, don't commit it
-└── README.md
